@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Events{% endblock %}
+{% block content %}
+
+<h1 class="text-2xl font-bold mb-4">Upcoming Events</h1>
+<ul class="space-y-3">
+    {% for event in events %}
+    <li class="bg-white p-4 rounded shadow flex justify-between">
+        <div>
+            <p class="font-semibold text-lg">{{ event.title }}</p>
+            <p class="text-gray-600 text-sm">{{ event.description|truncatewords:20 }}</p>
+            <p class="text-gray-700 text-sm">{{ event.location }}</p>
+        </div>
+        <p class="text-gray-900 font-semibold">{{ event.date }}</p>
+    </li>
+    {% empty %}
+    <li>No events scheduled.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

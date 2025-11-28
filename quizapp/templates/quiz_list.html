@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Quizzes{% endblock %}
+{% block content %}
+
+<h1 class="text-2xl font-bold mb-4">All Quizzes</h1> 
+<ul class="grid md:grid-cols-3 gap-4"> 
+    {% for quiz in quizzes %} 
+    <li class="bg-white p-4 rounded shadow flex flex-col justify-between"> 
+        <div> 
+            <h2 class="font-semibold text-lg">{{ quiz.title }}</h2> 
+            <p class="text-gray-600 text-sm mb-2">{{ quiz.description|truncatewords:20 }}</p> 
+        </div> 
+        <a href="{% url 'quizapp:quiz_attempt' quiz.id %}" class="mt-2 inline-block bg-indigo-600 text-white px-4 py-2 rounded text-center"> Start </a> 
+    </li> {% empty %} 
+    <li>No quizzes available.</li> 
+    {% endfor %} 
+</ul> 
+{% endblock %}

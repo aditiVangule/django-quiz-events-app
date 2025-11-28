@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}My Quiz History{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">My Quiz History</h1>
+
+{% if submissions %}
+<ul class="space-y-3">
+  {% for sub in submissions %}
+  <li class="bg-white p-4 rounded shadow flex justify-between items-center">
+    <div>
+      <p class="font-semibold">{{ sub.quiz.title }}</p>
+      <p class="text-sm text-gray-600">
+        Score: {{ sub.score }} / {{ sub.quiz.questions.count }} |
+        Submitted: {{ sub.submitted_at }}
+      </p>
+    </div>
+    <a href="{% url 'quizapp:quiz_result' sub.id %}"
+       class="text-indigo-600 font-semibold">
+       View details
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>You have not completed any quizzes yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto">
+  <h1 class="text-2xl font-bold mb-4 text-center">Login to your account</h1>
+
+  <form method="post" class="bg-white p-6 rounded-lg shadow space-y-4">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <p class="text-sm text-red-600">{{ form.non_field_errors|striptags }}</p>
+    {% endif %}
+
+    <div>
+      <label class="block mb-1 font-semibold">Username</label>
+      {{ form.username }}
+      {% if form.username.errors %}
+        <p class="text-xs text-red-600">{{ form.username.errors|striptags }}</p>
+      {% endif %}
+    </div>
+
+    <div>
+      <label class="block mb-1 font-semibold">Password</label>
+      {{ form.password }}
+      {% if form.password.errors %}
+        <p class="text-xs text-red-600">{{ form.password.errors|striptags }}</p>
+      {% endif %}
+    </div>
+
+    <button type="submit"
+            class="w-full bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700">
+      Login
+    </button>
+
+    <div class="flex justify-between items-center text-sm mt-2">
+      <a href="{% url 'password_reset' %}" class="text-indigo-600 hover:underline">
+        Forgot password?
+      </a>
+      <a href="{% url 'quizapp:register' %}" class="text-gray-700 hover:underline">
+        Create an account
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

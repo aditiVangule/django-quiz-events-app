@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Profile</h1>
+<p class="mb-2"><span class="font-semibold">Username:</span> {{ user.username }}</p>
+<p class="mb-2"><span class="font-semibold">Email:</span> {{ user.email|default:"(not set)" }}</p>
+<a href="{% url 'quizapp:quiz_history' %}" class="text-indigo-600 underline">
+  View my quiz history
+</a>
+{% endblock %}

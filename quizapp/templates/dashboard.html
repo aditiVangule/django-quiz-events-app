@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Quiz Dashboard{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Quiz Dashboard</h1>
+
+<div class="grid md:grid-cols-3 gap-6">
+    <!-- Create quiz -->
+    <section class="bg-white p-4 rounded shadow md:col-span-1">
+        <h2 class="text-xl font-semibold mb-3">Create new quiz</h2>
+        <form method="post" class="space-y-3">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="create_quiz" />
+        <div>
+            <label class="block mb-1 font-semibold">Title</label>
+            <input type="text" name="title" class="w-full border rounded px-3 py-2" />
+        </div>
+        <div>
+            <label class="block mb-1 font-semibold">Description</label>
+            <textarea name="description" class="w-full border rounded px-3 py-2"></textarea>
+        </div>
+        <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded"> Create quiz </button>
+        </form>
+    </section>
+
+    <!-- Add question -->
+    <section class="bg-white p-4 rounded shadow md:col-span-1">
+        <h2 class="text-xl font-semibold mb-3">Add question</h2>
+        <form method="post" class="space-y-3">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_question" />
+        <div>
+            <label class="block mb-1 font-semibold">Quiz</label>
+            <select name="quiz_id" class="w-full border rounded px-3 py-2">
+            <option value="">-- choose --</option>
+            {% for q in quizzes %}
+            <option value="{{ q.id }}">{{ q.title }}</option>
+            {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="block mb-1 font-semibold">Question text</label>
+            <textarea name="question_text" class="w-full border rounded px-3 py-2"></textarea>
+        </div>
+        <div>
+            <label class="block mb-1 font-semibold">Question type</label>
+            <select name="question_type" class="w-full border rounded px-3 py-2">
+            <option value="single">Single correct option</option>
+            <option value="multiple">Multiple correct options</option>
+            </select>
+        </div>
+        <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded"> Add question </button>
+        </form>
+    </section>
+
+    <!-- Add answer -->
+    <section class="bg-white p-4 rounded shadow md:col-span-1">
+        <h2 class="text-xl font-semibold mb-3">Add answer option</h2>
+        <form method="post" class="space-y-3">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_answer" />
+        <div>
+            <label class="block mb-1 font-semibold">Question</label>
+            <select name="question_id" class="w-full border rounded px-3 py-2">
+            <option value="">-- choose --</option>
+            {% for q in quizzes %}
+                {% for ques in q.questions.all %}
+                <option value="{{ ques.id }}">
+                    {{ q.title }} - {{ ques.text|truncatechars:40 }}
+                </option>
+                {% endfor %}
+            {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="block mb-1 font-semibold">Answer text</label>
+            <textarea name="answer_text" class="w-full border rounded px-3 py-2"></textarea>
+        </div>
+        <div class="flex items-center space-x-2">
+            <input type="checkbox" name="is_correct" class="h-4 w-4 text-indigo-600 border-gray-300" />
+            <span class="text-sm">This option is correct</span>
+        </div>
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded"> Add answer </button>
+        </form>
+    </section>
+</div>
+
+<h2 class="text-xl font-semibold mt-8 mb-3">Existing quizzes</h2>
+<ul class="space-y-2">
+    {% for q in quizzes %}
+    <li class="bg-white p-3 rounded shadow">
+        <p class="font-semibold">{{ q.title }}</p>
+        <ul class="mt-2 text-sm list-disc list-inside space-y-1">
+        {% for ques in q.questions.all %}
+        <li>
+            <span class="font-medium">{{ ques.text }}</span>
+            <span class="text-xs text-gray-500">
+            ({{ ques.get_question_type_display }}, {{ ques.answers.count }} answers)
+            </span>
+        </li>
+        {% empty %}
+        <li class="text-gray-500">No questions yet.</li>
+        {% endfor %}
+        </ul>
+    </li>
+    {% empty %}
+    <li>No quizzes yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Result{% endblock %}
+{% block content %}
+
+<h1 class="text-2xl font-bold mb-4">Result: {{ submission.quiz.title }}</h1>
+<div class="bg-white p-6 rounded shadow mb-6">
+    <p class="mb-2"><span class="font-semibold">Name:</span> {{ submission.username }}</p>
+    <p class="mb-2"><span class="font-semibold">Score:</span> {{ submission.score }} / {{ total_questions }}</p>
+    <p class="mb-2"><span class="font-semibold">Percentage:</span> {{ percentage }}%</p>
+    <p class="text-gray-600 text-sm">Submitted at: {{ submission.submitted_at }}</p>
+</div>
+<h2 class="text-xl font-semibold mb-2">Your answers</h2>
+<ul class="space-y-3"> {% for ua in user_answers %}
+    <li class="bg-white p-4 rounded shadow">
+        <p class="font-semibold mb-1">{{ forloop.counter }}. {{ ua.question.text }}</p>
+        <p class="{% if ua.is_correct %}text-green-600{% else %}text-red-600{% endif %}"> 
+            Your answer: 
+            {% if ua.answer %} {{ ua.answer.text }} {% else %} Not answered {% endif %}
+            {% if ua.is_correct %}(Correct){% else %}(Incorrect){% endif %} 
+        </p>
+    </li> {% endfor %} </ul>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Quiz Events{% endblock %}
+
+        </title> <!-- Quick start: Tailwind via CDN for the task -->
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-gray-100 min-h-screen">
+        <nav class="bg-indigo-600 text-white px-6 py-4 flex justify-between">
+            <a href="{% url 'quizapp:home' %}" class="font-bold text-xl">Quiz Events</a>
+            <div class="space-x-4 flex items-center">
+                <a href="{% url 'quizapp:quiz_list' %}" class="hover:underline">Quizzes</a>
+                <a href="{% url 'quizapp:event_list' %}" class="hover:underline">Events</a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'quizapp:quiz_history' %}" class="hover:underline">My history</a>
+                <a href="{% url 'quizapp:profile' %}" class="hover:underline">Profile</a>
+                {% if user.is_staff %}
+                    <a href="{% url 'quizapp:quiz_dashboard' %}" class="hover:underline">Dashboard</a>
+                {% endif %}
+                <span class="text-sm">Hi, {{ user.username }}</span>
+                <!-- <a href="{% url 'logout' %}" class="hover:underline">Logout</a> -->
+                <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded">Logout</button>
+                </form>
+
+                {% else %}
+                <a href="{% url 'login' %}" class="hover:underline">Login</a>
+                <a href="{% url 'quizapp:register' %}" class="hover:underline">Register</a>
+                {% endif %}
+            </div>
+        </nav>
+
+        <main class="container mx-auto px-4 py-6"> {% block content %}{% endblock %} </main>
+    </body>
+    </html>
